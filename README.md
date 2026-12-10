@@ -10,6 +10,21 @@ Pomodoro de barra de menú para macOS, hecho para enfocarte al 100%. Versión **
 
 ---
 
+## Capturas
+
+<p align="center">
+  <img src="docs/screenshots/timer-dark.png" width="260" alt="Timer corriendo con Modo Caminadora activo">
+  <img src="docs/screenshots/stats-dark.png" width="260" alt="Estadísticas de la semana">
+  <img src="docs/screenshots/settings-dark.png" width="260" alt="Ajustes y atajos">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/timer-light.png" width="260" alt="Timer en modo claro">
+  <img src="docs/screenshots/stats-light.png" width="260" alt="Estadísticas en modo claro">
+</p>
+
+<p align="center"><sub>Timer · Estadísticas · Ajustes — modo oscuro y claro (datos de ejemplo)</sub></p>
+
 ## Qué hace
 
 | Función | Detalle |
@@ -44,7 +59,8 @@ Sources/PomoMac/
 ├── ShortcutsBridge.swift Habla con la app Atajos vía el CLI /usr/bin/shortcuts (list / run)
 ├── SessionStore.swift    Guarda las sesiones en JSON + notificaciones
 ├── Views.swift           Pestañas: Timer y Ajustes
-└── StatsView.swift       Pestaña de estadísticas (Swift Charts)
+├── StatsView.swift       Pestaña de estadísticas (Swift Charts)
+└── Screenshotter.swift   Modo --screenshots: dibuja las vistas a PNG para el README
 ```
 
 - **El tiempo no se desfasa:** al iniciar se calcula una `endDate`; cada 0.25 s se recalcula `endDate - ahora`. Si la Mac se duerme, al despertar el timer está correcto.
@@ -66,6 +82,12 @@ Esto:
 2. Arma `build/PomoMac.app` (Info.plist + icono generado por `scripts/make_icon.swift`).
 3. Firma ad-hoc (`codesign -s -`).
 4. Crea `build/PomoMac.dmg` con acceso directo a Aplicaciones.
+
+Para regenerar las capturas del README (usa datos de ejemplo, no toca tus sesiones ni ejecuta atajos):
+
+```bash
+./scripts/build.sh && build/PomoMac.app/Contents/MacOS/PomoMac --screenshots docs/screenshots
+```
 
 Para desarrollo rápido:
 

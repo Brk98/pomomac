@@ -63,13 +63,17 @@ final class PomodoroTimer: ObservableObject {
     @Published private(set) var shortcutActive = false
 
     private let store: SessionStore
-    private let defaults = UserDefaults.standard
+    private let defaults: UserDefaults
+    /// false en el modo de capturas: nunca ejecuta ni lista atajos reales
+    private let shortcutsEnabled: Bool
     private var endDate: Date?
     private var sessionStart: Date?
     private var ticker: Timer?
 
-    init(store: SessionStore) {
+    init(store: SessionStore, defaults: UserDefaults = .standard, shortcutsEnabled: Bool = true) {
         self.store = store
+        self.defaults = defaults
+        self.shortcutsEnabled = shortcutsEnabled
         defaults.register(defaults: [
             "tag": "Trabajo",
             "focusMinutes": 25, "shortBreakMinutes": 5, "longBreakMinutes": 15, "longBreakEvery": 4,
@@ -119,7 +123,7 @@ final class PomodoroTimer: ObservableObject {
         case .idle:
             resetDuration()
             sessionStart = Date()
-            if phase == .focus, !startShortcut.isEmpty {
+            if shortcutsEnabled, phase == .focus, !startShortcut.isEmpty {
                 ShortcutsBridge.run(startShortcut)
                 shortcutActive = true
             }
@@ -177,14 +181,26 @@ final class PomodoroTimer: ObservableObject {
 
     func resetCycle() { completedInCycle = 0 }
 
+    /// Solo para generar capturas: fija un estado estático sin arrancar el reloj ni atajos.
+    func applyDemoState(phase: Phase, state: RunState, remaining: TimeInterval, completedInCycle: Int, shortcutActive: Bool) {
+        self.phase = phase
+        resetDuration()
+        self.state = state
+        self.remaining = remaining
+        self.completedInCycle = completedInCycle
+        self.shortcutActive = shortcutActive
+    }
+
     /// Vuelve al estado normal: ejecuta el atajo de fin si se había activado el de inicio.
     func restoreShortcut() {
         guard shortcutActive else { return }
         shortcutActive = false
+        guard shortcutsEnabled else { return }
         ShortcutsBridge.run(endShortcut)
     }
 
     func refreshShortcuts() {
+        guard shortcutsEnabled else { return }
         Task { @MainActor in
             let names = await ShortcutsBridge.list()
             availableShortcuts = names

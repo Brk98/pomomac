@@ -15,7 +15,11 @@ enum AppTab: String, CaseIterable {
 }
 
 struct RootView: View {
-    @State private var tab: AppTab = .timer
+    @State private var tab: AppTab
+
+    init(initialTab: AppTab = .timer) {
+        _tab = State(initialValue: initialTab)
+    }
 
     var body: some View {
         VStack(spacing: 0) {

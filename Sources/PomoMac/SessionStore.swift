@@ -29,7 +29,13 @@ enum FocusTag {
 @MainActor
 final class SessionStore: ObservableObject {
     @Published private(set) var sessions: [FocusSession] = []
-    private let url: URL
+    private let url: URL?
+
+    /// Store en memoria (no lee ni escribe disco), usado para las capturas.
+    init(demoSessions: [FocusSession]) {
+        url = nil
+        sessions = demoSessions
+    }
 
     init() {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -50,7 +56,7 @@ final class SessionStore: ObservableObject {
     }
 
     private func load() {
-        guard let data = try? Data(contentsOf: url) else { return }
+        guard let url, let data = try? Data(contentsOf: url) else { return }
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         sessions = (try? decoder.decode([FocusSession].self, from: data)) ?? []
@@ -60,7 +66,7 @@ final class SessionStore: ObservableObject {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
         encoder.outputFormatting = [.prettyPrinted]
-        if let data = try? encoder.encode(sessions) {
+        if let url, let data = try? encoder.encode(sessions) {
             try? data.write(to: url, options: .atomic)
         }
     }
