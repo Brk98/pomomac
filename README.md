@@ -75,7 +75,9 @@ swift build && .build/debug/PomoMac
 
 ## Instalar
 
-1. Abre `build/PomoMac.dmg` y arrastra **PomoMac** a **Aplicaciones**.
+**[⬇️ Descargar la última versión (.dmg)](https://github.com/Brk98/pomomac/releases/latest)**
+
+1. Abre el `.dmg` (o `build/PomoMac.dmg` si lo compilaste tú) y arrastra **PomoMac** a **Aplicaciones**.
 2. La primera vez: clic derecho → **Abrir** (la app no está notarizada por Apple, por eso macOS pregunta).
 3. Acepta las notificaciones.
 
