@@ -1,6 +1,6 @@
 # PomoMac 🍅
 
-Pomodoro de barra de menú para macOS, hecho para enfocarte al 100%. Versión **gratuita** (1.0.0).
+Pomodoro de barra de menú para macOS, hecho para enfocarte al 100%. Versión **gratuita** (1.0.1).
 
 - **Autor:** Brayan Pablo Puerto Coronado
 - **GitHub:** [Brk98/pomomac](https://github.com/Brk98/pomomac)
